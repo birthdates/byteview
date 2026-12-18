@@ -1,0 +1,29 @@
+@title "PNG Image Format";
+@endian be;
+
+struct PNGChunk {
+  u32 length(format = dec);
+  let crcStart = offset();
+  ascii[4] type;
+  if (type == "IHDR") {
+    u32 width(format = dec);
+    u32 height(format = dec);
+    u8 bit_depth(format = dec);
+    u8 color_type(format = hex);
+    u8 compression(format = dec);
+    u8 filter(format = dec);
+    u8 interlace(format = dec);
+  } else {
+    bytes[length] data;
+  }
+  let crcLen = length + 4;
+  u32 chunk_crc(format = hex);
+  assert crc32(crcStart, crcLen) == chunk_crc, "CRC-32 chunk checksum";
+}
+
+struct PNGFile {
+  magic [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A] signature;
+  while (remaining() >= 12) chunks {
+    PNGChunk chunk;
+  }
+}

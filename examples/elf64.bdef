@@ -1,0 +1,50 @@
+@title "ELF64 Executable Header";
+@endian le;
+
+enum ElfClass : u8 {
+  ELF32 = 1,
+  ELF64 = 2,
+}
+
+enum ElfEndian : u8 {
+  LITTLE = 1,
+  BIG = 2,
+}
+
+enum ElfType : u16 {
+  ET_NONE = 0,
+  ET_REL = 1,
+  ET_EXEC = 2,
+  ET_DYN = 3,
+  ET_CORE = 4,
+}
+
+enum ElfMachine : u16 {
+  x86 = 0x03,
+  ARM = 0x28,
+  x86_64 = 0x3E,
+  AArch64 = 0xB7,
+  RISCV = 0xF3,
+}
+
+struct ELF64Header {
+  magic [0x7F, 0x45, 0x4C, 0x46] ei_mag;
+  ElfClass ei_class;
+  ElfEndian ei_data;
+  u8 ei_version(format = dec);
+  u8 ei_osabi(format = hex);
+  bytes[8] ei_pad;
+  ElfType e_type;
+  ElfMachine e_machine;
+  u32 e_version(format = dec);
+  u64 e_entry(format = hex);
+  u64 e_phoff(format = hex);
+  u64 e_shoff(format = hex);
+  u32 e_flags(format = hex);
+  u16 e_ehsize(format = dec);
+  u16 e_phentsize(format = dec);
+  u16 e_phnum(format = dec);
+  u16 e_shentsize(format = dec);
+  u16 e_shnum(format = dec);
+  u16 e_shstrndx(format = dec);
+}

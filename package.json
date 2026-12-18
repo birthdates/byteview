@@ -1,0 +1,51 @@
+{
+  "name": "byteview",
+  "version": "1.0.0",
+  "description": "Interactive binary format inspector, declarative struct/bitfield dissector (.bdef), entropy analyzer, binary diff workbench, and CLI toolkit.",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "bin": {
+    "byteview": "./dist-cli/cli/index.js"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:ui && npm run build:cli",
+    "build:ui": "vite build",
+    "build:cli": "tsc -p tsconfig.cli.json",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "cli": "node dist-cli/cli/index.js"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.5.0",
+    "@vitest/coverage-v8": "^3.2.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.2.0"
+  },
+  "keywords": [
+    "binary",
+    "hex-editor",
+    "dissector",
+    "reverse-engineering",
+    "entropy",
+    "binary-diff",
+    "dsl",
+    "developer-tools",
+    "cli"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

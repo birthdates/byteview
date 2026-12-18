@@ -1,0 +1,33 @@
+@title "ByteView Telemetry Frame";
+@endian be;
+
+enum PacketType : u8 {
+  HEARTBEAT = 0x01,
+  SENSOR_READING = 0x02,
+  COMMAND = 0x03,
+  ALERT = 0x04,
+}
+
+struct SensorEntry {
+  u8 sensor_id(format = hex);
+  u8 status(format = bin);
+  f32 value;
+}
+
+struct TelemetryPacket {
+  let start = offset();
+  magic [0x42, 0x56, 0x50, 0x4B] sync;
+  u8 version(format = dec);
+  PacketType packet_type;
+  u16 flags(format = bin);
+  u32 timestamp(format = dec);
+  u32 device_id(format = hex);
+  u16 entry_count(format = dec);
+  repeat (entry_count) readings {
+    SensorEntry reading;
+  }
+  cstr tag;
+  let payload_len = offset() - start;
+  u32 trailer_crc32(format = hex);
+  assert crc32(start, payload_len) == trailer_crc32, "Telemetry frame CRC-32";
+}
